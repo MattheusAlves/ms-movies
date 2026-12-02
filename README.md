@@ -2,9 +2,19 @@
 
 ### Look for information about movies and TV shows
 
-**MS is a responsive website built with React, Next.js, SWR, SASS and serverless functions that query imdb and tmdb APIs**
+MS is a responsive movie and TV discovery app built with Next.js, React, SWR, and Sass. Browse popular titles, search the catalogue, explore details and streaming availability, and save titles to a browser-local watchlist. Data comes from TMDB, with an optional IMDb rating via RapidAPI.
 
 [MS - Movies and Series](https://ms-movies.vercel.app/)
+
+## Project structure
+
+- `src/app/` contains App Router pages, layouts, providers, and API route handlers. Discovery pages are statically generated with revalidation; search and detail pages use request-time data.
+- `src/components/` contains shared interface components, including the header, poster cards, detail views, trailers, and watch providers.
+- `src/actions/` contains client-side SWR hooks; `src/util/` contains server-side TMDB access, data helpers, and watchlist storage.
+- `src/config/` holds shared application settings, API paths, and external URL configuration. `src/contexts/` provides navigation, content type, and watchlist state.
+- `src/styles/` contains global Sass, shared styles, and component styles; `public/` contains static assets and fonts.
+- `tests/unit/`, `tests/component/`, and `tests/e2e/` contain Vitest and Playwright tests. `tests/fixtures/` supplies mock provider data for production-build checks.
+- `screenshots/` contains the images shown below.
 
 ## Local setup
 
@@ -23,15 +33,20 @@ The watchlist is local to the browser. Existing `ToWatchList` and `itemsId` cook
 
 **Security:** Earlier versions of this repository contained TMDB and RapidAPI credentials. Rotate or revoke them in the provider dashboards and review account usage. Removing keys from source does not invalidate them or remove them from Git history.
 
-**Screenshots**
+## Screenshots
 
-![ss1](/screenshots/ss1.png?w=379)    
-<br/>
+### Movie discovery
 
-![ss2](/screenshots/ss2.png?w=512)  
-<br/>
+![Movie discovery page with a featured title](screenshots/movies-discovery-hero.png)
 
-![ss3](/screenshots/ss3.png?w=512)  
-<br/>
+### Popular movies
 
-![ss4](/screenshots/ss4.png?w=512)  
+![Popular movies grid with a synopsis revealed on a poster](screenshots/popular-movies-grid.png)
+
+### Movie details
+
+![Movie detail modal showing metadata and streaming availability](screenshots/movie-detail-modal.png)
+
+### Browse menu
+
+![Browse menu with genre and decade links](screenshots/browse-menu.png)
